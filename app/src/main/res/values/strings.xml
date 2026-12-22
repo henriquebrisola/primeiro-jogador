@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Primeiro Jogador</string>
+    <string name="idle_title">Primeiro Jogador</string>
+    <string name="idle_subtitle">Coloquem os dedos na tela\n(mínimo 2 jogadores)</string>
+    <string name="waiting_one_finger">Aguardando mais jogadores… (1 dedo na tela)</string>
+    <string name="countdown_status">Mantenham os dedos na tela… (%1$d jogadores)</string>
+    <string name="winner_title">Primeiro jogador escolhido!</string>
+    <string name="winner_subtitle_holding">Soltem os dedos para iniciar uma nova rodada</string>
+    <string name="winner_subtitle_ready">Toquem na tela para sortear novamente</string>
+    <string name="action_new_round">Nova rodada</string>
+    <string name="winner_badge">1º</string>
+</resources>
