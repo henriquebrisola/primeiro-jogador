@@ -41,7 +41,7 @@ primeiro-jogador/
 ### Abrir no Android Studio
 
 1. Abra o Android Studio e selecione **Open**.
-2. Escolha a pasta `C:\Users\henri\Documents\primeiro-jogador`.
+2. Escolha a pasta `D:\Google Drive\Tools\Codes\primeiro-jogador`.
 3. Aguarde a sincronização do Gradle.
 4. Conecte um dispositivo Android (ou emulador) e clique em **Run**.
 
