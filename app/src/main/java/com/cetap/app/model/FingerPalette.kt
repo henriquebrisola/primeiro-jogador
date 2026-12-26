@@ -1,4 +1,4 @@
-package com.primeirojogador.app.model
+package com.cetap.app.model
 
 /**
  * High-contrast vibrant color palette (ARGB hex) assigned to simultaneous finger touches.

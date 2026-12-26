@@ -1,4 +1,4 @@
-package com.primeirojogador.app.model
+package com.cetap.app.model
 
 data class TouchPoint(
     val x: Float,

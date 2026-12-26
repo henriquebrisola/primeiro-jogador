@@ -18,6 +18,11 @@ captures/
 *.jks
 *.keystore
 
+# Release build artifacts
+app/release/
+*.aab
+*.apk
+
 # Logs & OS
 *.log
 .DS_Store

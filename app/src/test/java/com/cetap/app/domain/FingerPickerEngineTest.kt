@@ -1,7 +1,7 @@
-package com.primeirojogador.app.domain
+package com.cetap.app.domain
 
-import com.primeirojogador.app.model.PickerPhase
-import com.primeirojogador.app.model.TouchPoint
+import com.cetap.app.model.PickerPhase
+import com.cetap.app.model.TouchPoint
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

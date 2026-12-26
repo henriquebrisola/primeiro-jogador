@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PrimeiroJogador"
+rootProject.name = "ceTap"
 include(":app")

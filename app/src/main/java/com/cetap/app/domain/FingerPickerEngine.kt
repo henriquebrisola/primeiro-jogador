@@ -1,11 +1,11 @@
-package com.primeirojogador.app.domain
+package com.cetap.app.domain
 
-import com.primeirojogador.app.model.FingerPalette
-import com.primeirojogador.app.model.FingerPickerState
-import com.primeirojogador.app.model.FingerTouch
-import com.primeirojogador.app.model.PickerPhase
-import com.primeirojogador.app.model.SelectedWinner
-import com.primeirojogador.app.model.TouchPoint
+import com.cetap.app.model.FingerPalette
+import com.cetap.app.model.FingerPickerState
+import com.cetap.app.model.FingerTouch
+import com.cetap.app.model.PickerPhase
+import com.cetap.app.model.SelectedWinner
+import com.cetap.app.model.TouchPoint
 import java.security.SecureRandom
 
 /**

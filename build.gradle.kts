@@ -5,9 +5,19 @@ plugins {
 }
 
 // Keep Gradle build outputs outside cloud-synced folders (e.g., Google Drive)
-// to prevent file-locking errors on Windows during compilation.
+// while staying on the same drive root as the project to prevent Windows
+// cross-drive relativize errors during signed bundle generation.
+val userHomeDir = file(System.getProperty("user.home"))
+val projectDriveRoot = rootProject.projectDir.toPath().root
+val userHomeDriveRoot = userHomeDir.toPath().root
+val gradleBuildsBase = if (projectDriveRoot != null && projectDriveRoot != userHomeDriveRoot) {
+    projectDriveRoot.resolve(".gradle-builds").toFile()
+} else {
+    file("$userHomeDir/.gradle-builds")
+}
+
 allprojects {
     layout.buildDirectory.set(
-        file("${System.getProperty("user.home")}/.gradle-builds/${rootProject.name}/${project.name}")
+        file("$gradleBuildsBase/${rootProject.name}/${project.name}")
     )
 }

@@ -1,7 +1,6 @@
-package com.primeirojogador.app.ui
+package com.cetap.app.ui
 
 import android.os.SystemClock
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -12,6 +11,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -28,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,28 +62,35 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.primeirojogador.app.R
-import com.primeirojogador.app.domain.FingerPickerEngine
-import com.primeirojogador.app.model.FingerPickerState
-import com.primeirojogador.app.model.FingerTouch
-import com.primeirojogador.app.model.PickerPhase
-import com.primeirojogador.app.model.SelectedWinner
-import com.primeirojogador.app.model.TouchPoint
-import com.primeirojogador.app.ui.theme.AppAccent
-import com.primeirojogador.app.ui.theme.AppBackground
-import com.primeirojogador.app.ui.theme.AppMutedText
-import com.primeirojogador.app.ui.theme.AppOnBackground
-import com.primeirojogador.app.ui.theme.AppSurface
+import com.cetap.app.R
+import com.cetap.app.ads.AdBanner
+import com.cetap.app.billing.BillingUiState
+import com.cetap.app.domain.FingerPickerEngine
+import com.cetap.app.model.FingerPickerState
+import com.cetap.app.model.FingerTouch
+import com.cetap.app.model.PickerPhase
+import com.cetap.app.model.SelectedWinner
+import com.cetap.app.model.TouchPoint
+import com.cetap.app.ui.theme.AppAccent
+import com.cetap.app.ui.theme.AppBackground
+import com.cetap.app.ui.theme.AppMutedText
+import com.cetap.app.ui.theme.AppOnBackground
+import com.cetap.app.ui.theme.AppSurface
 import kotlinx.coroutines.delay
 
 @Composable
 fun FingerPickerScreen(
     modifier: Modifier = Modifier,
-    engine: FingerPickerEngine = remember { FingerPickerEngine() }
+    engine: FingerPickerEngine = remember { FingerPickerEngine() },
+    billingState: BillingUiState = BillingUiState(),
+    onPurchaseRemoveAds: () -> Unit = {},
+    onRestorePurchases: () -> Unit = {},
+    onDismissBillingMessage: () -> Unit = {}
 ) {
     var pickerState by remember { mutableStateOf(engine.initialState()) }
     var nowMillis by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     var cooldownReady by remember { mutableStateOf(false) }
+    var showRemoveAdsDialog by remember { mutableStateOf(false) }
 
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
@@ -150,11 +159,16 @@ fun FingerPickerScreen(
         pickerState.allFingersLiftedAfterSelection &&
         cooldownReady
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .background(AppBackground)
-            .pointerInput(engine) {
+    ) {
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .pointerInput(engine) {
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(pass = PointerEventPass.Main)
@@ -252,7 +266,7 @@ fun FingerPickerScreen(
         }
 
         // Idle instructions centered on screen
-        AnimatedVisibility(
+        androidx.compose.animation.AnimatedVisibility(
             visible = pickerState.phase == PickerPhase.IDLE,
             enter = fadeIn(tween(250)),
             exit = fadeOut(tween(150)),
@@ -283,8 +297,39 @@ fun FingerPickerScreen(
             }
         }
 
+        // Subtle "Remove Ads" button in the top-right while idle
+        androidx.compose.animation.AnimatedVisibility(
+            visible = !billingState.adsRemoved && pickerState.phase == PickerPhase.IDLE,
+            enter = fadeIn(tween(250)),
+            exit = fadeOut(tween(150)),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .statusBarsPadding()
+                .padding(top = 14.dp, end = 16.dp)
+        ) {
+            OutlinedButton(
+                onClick = { showRemoveAdsDialog = true },
+                shape = RoundedCornerShape(999.dp),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = AppSurface.copy(alpha = 0.85f),
+                    contentColor = AppAccent
+                ),
+                border = BorderStroke(
+                    width = 1.dp,
+                    color = AppAccent.copy(alpha = 0.55f)
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.remove_ads_chip),
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = FontWeight.SemiBold
+                    )
+                )
+            }
+        }
+
         // Top status pill during active touches or selection
-        AnimatedVisibility(
+        androidx.compose.animation.AnimatedVisibility(
             visible = pickerState.phase != PickerPhase.IDLE,
             enter = fadeIn(tween(200)),
             exit = fadeOut(tween(150)),
@@ -300,13 +345,19 @@ fun FingerPickerScreen(
         }
 
         // Reset button when a winner is displayed
-        AnimatedVisibility(
+        androidx.compose.animation.AnimatedVisibility(
             visible = pickerState.phase == PickerPhase.SELECTED,
             enter = fadeIn(tween(300)),
             exit = fadeOut(tween(150)),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
+                .then(
+                    if (billingState.adsRemoved) {
+                        Modifier.navigationBarsPadding()
+                    } else {
+                        Modifier
+                    }
+                )
                 .padding(bottom = 28.dp)
         ) {
             val accentColor = pickerState.winner?.let { Color(it.colorHex) } ?: AppAccent
@@ -330,6 +381,23 @@ fun FingerPickerScreen(
                 )
             }
         }
+        }
+
+        if (!billingState.adsRemoved) {
+            AdBanner()
+        }
+    }
+
+    if (showRemoveAdsDialog) {
+        RemoveAdsDialog(
+            billingState = billingState,
+            onPurchaseClick = onPurchaseRemoveAds,
+            onRestoreClick = onRestorePurchases,
+            onDismiss = {
+                showRemoveAdsDialog = false
+                onDismissBillingMessage()
+            }
+        )
     }
 }
 

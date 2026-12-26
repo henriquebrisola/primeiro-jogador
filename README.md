@@ -1,4 +1,4 @@
-# Primeiro Jogador
+# ceTap
 
 Aplicativo Android em **Kotlin + Jetpack Compose** para definir aleatoriamente quem será o primeiro jogador em jogos de tabuleiro, cartas ou dinâmicas em grupo.
 
@@ -16,7 +16,7 @@ Aplicativo Android em **Kotlin + Jetpack Compose** para definir aleatoriamente q
 primeiro-jogador/
 ├── app/src/main/
 │   ├── AndroidManifest.xml
-│   ├── java/com/primeirojogador/app/
+│   ├── java/com/cetap/app/
 │   │   ├── MainActivity.kt              # Activity principal em tela cheia (edge-to-edge)
 │   │   ├── model/
 │   │   │   ├── FingerPalette.kt         # Paleta de 12 cores vibrantes para múltiplos toques
@@ -27,7 +27,7 @@ primeiro-jogador/
 │   │       ├── FingerPickerScreen.kt    # Canvas multi-toque com animações e feedback tátil
 │   │       └── theme/Theme.kt           # Tema escuro Material 3
 │   └── res/                             # Strings (PT-BR), tema e ícone adaptativo
-└── app/src/test/java/com/primeirojogador/app/domain/
+└── app/src/test/java/com/cetap/app/domain/
     └── FingerPickerEngineTest.kt        # Testes unitários da lógica de seleção
 ```
 
@@ -52,3 +52,10 @@ No Android Studio, clique com o botão direito em `FingerPickerEngineTest.kt` e 
 ```bash
 gradle testDebugUnitTest
 ```
+
+## Anúncios (AdMob) e Remoção de Anúncios (Google Play Billing)
+
+- **Debug:** usa automaticamente os IDs oficiais de teste do Google AdMob em `app/build.gradle.kts`.
+- **Release (antes de publicar no Google Play):**
+  1. Em `app/build.gradle.kts` (`buildTypes.release`), substitua `admobAppId` e `ADMOB_BANNER_AD_UNIT_ID` pelos IDs reais da sua conta AdMob.
+  2. No Google Play Console (**Monetizar → Produtos → Produtos únicos**), crie e ative um produto único com o ID **`remove_ads`**.

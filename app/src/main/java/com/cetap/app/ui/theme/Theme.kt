@@ -1,4 +1,4 @@
-package com.primeirojogador.app.ui.theme
+package com.cetap.app.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -11,7 +11,7 @@ val AppOnBackground = Color(0xFFF8FAFC)
 val AppMutedText = Color(0xFF94A3B8)
 val AppAccent = Color(0xFF38BDF8)
 
-private val PrimeiroJogadorColorScheme = darkColorScheme(
+private val CeTapColorScheme = darkColorScheme(
     primary = AppAccent,
     onPrimary = Color(0xFF082F49),
     background = AppBackground,
@@ -22,11 +22,11 @@ private val PrimeiroJogadorColorScheme = darkColorScheme(
 )
 
 @Composable
-fun PrimeiroJogadorTheme(
+fun CeTapTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = PrimeiroJogadorColorScheme,
+        colorScheme = CeTapColorScheme,
         content = content
     )
 }

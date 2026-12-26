@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Primeiro Jogador</string>
-    <string name="idle_title">Primeiro Jogador</string>
+    <string name="app_name">ceTap</string>
+    <string name="idle_title">ceTap</string>
     <string name="idle_subtitle">Coloquem os dedos na tela\n(mínimo 2 jogadores)</string>
     <string name="waiting_one_finger">Aguardando mais jogadores… (1 dedo na tela)</string>
     <string name="countdown_status">Mantenham os dedos na tela… (%1$d jogadores)</string>
@@ -10,4 +10,21 @@
     <string name="winner_subtitle_ready">Toquem na tela para sortear novamente</string>
     <string name="action_new_round">Nova rodada</string>
     <string name="winner_badge">1º</string>
+
+    <!-- Ads & Remove Ads in-app purchase -->
+    <string name="remove_ads_chip">Remover anúncios</string>
+    <string name="remove_ads_dialog_title">Remover anúncios</string>
+    <string name="remove_ads_dialog_description">Apoie o ceTap e remova todos os anúncios permanentemente com um pagamento único.</string>
+    <string name="remove_ads_buy_with_price">Remover anúncios • %1$s</string>
+    <string name="remove_ads_buy_no_price">Remover anúncios</string>
+    <string name="remove_ads_restore">Restaurar compra</string>
+    <string name="remove_ads_close">Fechar</string>
+    <string name="billing_loading">Carregando…</string>
+    <string name="billing_purchase_success">Anúncios removidos! Obrigado pelo apoio.</string>
+    <string name="billing_purchase_pending">Pagamento pendente. Os anúncios serão removidos assim que for confirmado.</string>
+    <string name="billing_restore_success">Compra restaurada! Anúncios removidos.</string>
+    <string name="billing_restore_not_found">Nenhuma compra anterior encontrada nesta conta Google.</string>
+    <string name="billing_product_unavailable">Compra ainda indisponível no Google Play. Tente novamente mais tarde.</string>
+    <string name="billing_unavailable">Google Play Billing indisponível neste dispositivo.</string>
+    <string name="billing_purchase_error">Não foi possível concluir a compra. Tente novamente.</string>
 </resources>
